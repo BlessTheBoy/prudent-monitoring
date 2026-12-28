@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.data/
+.vercel/
+review/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store

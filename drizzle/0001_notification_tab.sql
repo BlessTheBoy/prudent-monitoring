@@ -1,0 +1,1 @@
+ALTER TABLE "notifications" ADD COLUMN "tab" text DEFAULT 'overview' NOT NULL;
