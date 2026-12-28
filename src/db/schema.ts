@@ -221,8 +221,26 @@ export const notifications = pgTable("notifications", {
   /** The deal tab to open. */
   tab: text("tab").notNull().default("overview"),
   readAt: at("read_at"),
+  /** When it was handed to the person's devices, so nothing is sent twice. */
+  pushedAt: at("pushed_at"),
   createdAt: createdAt(),
 }, (t) => [index("notifications_user").on(t.userId, t.createdAt)]);
+
+/** A phone or browser that shows notifications when the app is closed. Signing out deletes it. */
+export const pushDevices = pgTable("push_devices", {
+  endpoint: text("endpoint").primaryKey(),
+  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  sessionHash: text("session_hash").notNull().references(() => sessions.tokenHash, { onDelete: "cascade" }),
+  p256dh: text("p256dh").notNull(),
+  auth: text("auth").notNull(),
+  createdAt: createdAt(),
+}, (t) => [index("push_devices_user").on(t.userId)]);
+/** One row: the keys that prove a push came from this app. */
+export const pushKeys = pgTable("push_keys", {
+  id: integer("id").primaryKey(),
+  publicKey: text("public_key").notNull(),
+  privateKey: text("private_key").notNull(),
+}, (t) => [check("push_keys_one_row", sql`${t.id} = 1`)]);
 
 /** Append-only. "everyone" entries appear in the deal's History tab. */
 export const auditLog = pgTable("audit_log", {

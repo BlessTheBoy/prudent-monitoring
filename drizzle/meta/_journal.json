@@ -15,6 +15,13 @@
       "when": 1798412666707,
       "tag": "0001_notification_tab",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798497843613,
+      "tag": "0002_push",
+      "breakpoints": true
     }
   ]
 }

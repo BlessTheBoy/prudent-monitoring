@@ -7,7 +7,7 @@ import { AppError, type Actor } from "./core";
 
 const derive = promisify(scrypt) as (p: string, s: Buffer, n: number) => Promise<Buffer>;
 const SESSION_DAYS = 7, MAX_FAILURES = 10, LOCK_MINUTES = 5;
-const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
+export const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(16);

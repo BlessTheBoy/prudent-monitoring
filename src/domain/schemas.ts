@@ -167,3 +167,10 @@ export const reasons = {
 };
 export const byId = z.object({ id });
 export const reasonForm = (rule: keyof typeof reasons) => z.object({ id, reason: reasons[rule] });
+
+/** A device's address at its browser's own push service. Only those services are allowed, so the server can't be sent to any other address. */
+const PUSH_HOSTS = /^(fcm\.googleapis\.com|web\.push\.apple\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)*notify\.windows\.com)$/;
+export const pushInput = z.object({
+  endpoint: z.url({ protocol: /^https$/, hostname: PUSH_HOSTS }).max(1000),
+  keys: z.object({ p256dh: z.string().min(1).max(200), auth: z.string().min(1).max(100) }),
+});

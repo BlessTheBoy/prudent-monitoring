@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect, unstable_rethrow } from "next/navigation";
+import { after } from "next/server";
 import { z, ZodError } from "zod";
 import { getDb, type DB } from "@/db";
 import * as s from "@/domain/schemas";
@@ -11,6 +12,7 @@ import * as deals from "@/server/deals";
 import type { Upload } from "@/server/evidence";
 import { refreshPrices } from "@/server/prices";
 import { markAllRead, openNotification } from "@/server/queries";
+import { removePushDevice, savePushDevice, sendPushes } from "@/server/push";
 import * as repayments from "@/server/repayments";
 import * as reports from "@/server/reports";
 import * as risk from "@/server/risk";
@@ -34,7 +36,9 @@ async function guarded(work: () => Promise<unknown>): Promise<Result> {
 const act = <S extends z.ZodType>(rules: S, input: unknown, work: (db: DB, a: Actor, v: z.output<S>) => Promise<unknown>) => guarded(async () => {
   const a = await requireActor(), v = rules.parse(input);
   revalidatePath("/", "layout"); // first, because work may end in a redirect; the menu badge must update then too
-  await work(await getDb(), a, v);
+  const db = await getDb();
+  after(() => sendPushes(db).catch((e) => console.error("Push failed", e))); // also before work, for the same reason
+  await work(db, a, v);
 });
 
 export async function login(input: z.input<typeof s.signInForm>): Promise<Result> {
@@ -98,6 +102,13 @@ export async function completeRecommendation(input: Id) { return act(s.byId, inp
 /* Notifications and prices */
 export async function openNotice(input: Id) { return act(s.byId, input, async (db, a, v) => { redirect(await openNotification(db, a, v.id)); }); }
 export async function markRead() { return act(z.undefined(), undefined, (db, a) => markAllRead(db, a)); }
+/** These two skip `act`: they change nothing on the page, so there is nothing to refresh. */
+export async function savePush(input: z.input<typeof s.pushInput>) {
+  return guarded(async () => { const a = await requireActor(); await savePushDevice(await getDb(), a, (await cookies()).get(COOKIE)!.value, input); });
+}
+export async function stopPush(input: { endpoint: string }) {
+  return guarded(async () => { const a = await requireActor(); await removePushDevice(await getDb(), a, s.pushInput.shape.endpoint.parse(input.endpoint)); });
+}
 export async function updatePrices() {
   return act(z.undefined(), undefined, async (db, a) => { if (a.role !== "agent" && a.role !== "manager") throw new AppError("Only Prudent staff can do this.", "forbidden"); await refreshPrices(db); });
 }
