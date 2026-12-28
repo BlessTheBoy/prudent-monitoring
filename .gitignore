@@ -3,6 +3,7 @@ node_modules/
 .data/
 .vercel/
 review/
+submission/
 .env*
 *.tsbuildinfo
 next-env.d.ts

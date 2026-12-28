@@ -37,7 +37,9 @@ On Vercel that job is private. On any other host, block outside access to `/api/
 | `src/db` | Database structure |
 | `src/app` | Pages and server actions |
 | `src/components` | The app shell, forms and shared parts. `ui/` holds the shadcn/ui components, themed in `src/app/globals.css` |
-| `tests` | The 8-step workflow, access rules, closing a deal, money, price handling and form submission |
+| `tests` | The 8-step workflow, access rules, closing a deal, money, price handling, form submission and phone notifications |
+
+For the decisions, data sources and known limitations, see [the technical document](docs/technical-document.md).
 
 ## Forms
 
