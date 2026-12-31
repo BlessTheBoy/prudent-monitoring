@@ -70,7 +70,9 @@ I reviewed each portal screen by screen and sent back changes, such as cutting t
 
 ## 4. Working hours
 
-**[Faruq to add: actual hours spent]**
+About **4 hours** of my own active time: designing, giving direction, reviewing and giving feedback, setting up the repository and hosting, and preparing the submission.
+
+Claude Code also worked on its own between my reviews. That time isn't in the figure.
 
 ## 5. Main decisions and trade-offs
 

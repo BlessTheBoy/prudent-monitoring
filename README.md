@@ -2,7 +2,7 @@
 
 Independent monitoring of financed trade deals, with separate views for Prudent, investors and investees.
 
-© 2026 Faruq Bakare. All rights reserved. This code is private and not licensed for use, copying or distribution.
+© 2026 Faruq Bakare. All rights reserved. This code is shared for review only. It is not licensed for use, copying or distribution.
 All businesses, people and transactions in it are fictional.
 
 ## Run it locally
