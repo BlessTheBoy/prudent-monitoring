@@ -14,7 +14,8 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.mts",
-    "db:seed": "tsx scripts/seed.mts"
+    "db:seed": "tsx scripts/seed.mts",
+    "db:reset": "tsx scripts/reset.mts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",

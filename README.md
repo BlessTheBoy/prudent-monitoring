@@ -26,6 +26,7 @@ Stop the app before seeding: the embedded database allows one process at a time.
 
 Built for Vercel, with any Postgres database. Set `DATABASE_URL`, then run `npm run db:migrate` and `npm run db:seed` once.
 `vercel.json` runs the app in Frankfurt, so keep the database there too. It also runs `src/app/api/refresh` every morning at about 6:00 Lagos time, to update prices and check for targets that have come due.
+After people have tested the demo, `npm run db:reset -- --yes` puts it back to its starting point.
 On Vercel that job is private. On any other host, block outside access to `/api/refresh` and trigger it yourself.
 
 ## Where things are
