@@ -1,0 +1,12 @@
+# Vercel's tool does not follow .gitignore, so everything that must stay on this computer is listed here too.
+node_modules
+.next
+.data
+.vercel
+.env*
+.claude
+review
+submission
+tests
+*.tsbuildinfo
+.DS_Store
