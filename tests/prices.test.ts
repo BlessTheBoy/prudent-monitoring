@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { openLocal } from "@/db";
 import * as t from "@/db/schema";
 import { marketPrice } from "@/server/facts";
-import { parseComtrade, parseYahoo, refreshPrices } from "@/server/prices";
+import { lithiumContracts, parseComtrade, parseYahoo, refreshPrices } from "@/server/prices";
 
 const chart = (currency: string, price: number, time: number) => ({ chart: { result: [{ meta: { currency, regularMarketPrice: price, regularMarketTime: time }, timestamp: [time - 86400], indicators: { quote: [{ close: [null] }] } }] } });
 
@@ -24,4 +24,11 @@ it("keeps the last saved price when every source fails, and records why", async 
   expect(results.every((r) => r.error === "HTTP 503")).toBe(true);
   expect(await marketPrice(db, "soybeans", "2026-12-27")).toMatchObject({ perTonne: 460, outdated: true, nairaPerTonneKobo: null });
   expect(await marketPrice(db, "lithium", "2026-12-27")).toBeNull();
+});
+it("uses the nearest monthly lithium contract when the combined feed is empty", async () => {
+  expect(lithiumContracts(new Date("2026-12-31T12:00:00Z"))).toEqual(["LTHZ26.CMX", "LTHF27.CMX", "LTHG27.CMX", "LTHH27.CMX"]);
+  const db = await openLocal(), second = lithiumContracts()[1]!, empty = { chart: { result: [{ meta: { currency: "USD" }, indicators: { quote: [{}] } }] } };
+  const results = await refreshPrices(db, async (url) => { if (!url.includes("/LTH")) throw new Error("HTTP 503"); return Response.json(url.includes(second) ? chart("USD", 12.07, 1797379200) : empty); });
+  expect(results.find((r) => r.source === "yahoo_lithium")).toEqual({ source: "yahoo_lithium", saved: 1, error: null });
+  expect((await db.select().from(t.prices))[0]).toMatchObject({ commodity: "lithium", perTonne: 12070, currency: "USD" });
 });

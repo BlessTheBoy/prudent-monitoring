@@ -1,6 +1,6 @@
 # Prudent Monitoring: technical document
 
-Live app: _added once deployed_ · Code: private GitHub repository, access on request
+Live app: https://prudent-monitoring-faruq.vercel.app · Code: private GitHub repository, access on request
 
 Prudent Monitoring lets Prudent record and check financed trade deals, and lets the investors and investees on each deal see only the verified result. All businesses, people and transactions are fictional.
 
@@ -84,7 +84,7 @@ I reviewed each portal screen by screen and sent back changes, such as cutting t
 
 ## 6. Testing
 
-50 automated tests cover the brief's 8-step workflow, access rules, repayments and splits, alerts, prices, form rules and notifications. The main staff workflow was also run in Chrome at desktop and phone sizes. Run them with `npm test`.
+51 automated tests cover the brief's 8-step workflow, access rules, repayments and splits, alerts, prices, form rules and notifications. The main staff workflow was also run in Chrome at desktop and phone sizes. Run them with `npm test`.
 
 ## 7. Known limitations
 

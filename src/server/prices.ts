@@ -63,6 +63,8 @@ export function parseWorldBank(xlsx: Uint8Array): Point[] {
 }
 
 const yahoo = (symbol: string, range: string) => `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?range=${range}&interval=1d`;
+/** Yahoo's names for the next few monthly lithium contracts, nearest first. */
+export const lithiumContracts = (now = new Date()) => [0, 1, 2, 3].map((n) => { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + n, 1)); return `LTH${"FGHJKMNQUVXZ"[d.getUTCMonth()]}${String(d.getUTCFullYear()).slice(2)}.CMX`; });
 const SOURCES: Record<string, (get: Get) => Promise<Point[]>> = {
   exchange_rate: async (get) => {
     const j: any = await (await get("https://open.er-api.com/v6/latest/USD")).json();
@@ -70,7 +72,14 @@ const SOURCES: Record<string, (get: Get) => Promise<Point[]>> = {
     return [{ commodity: FX, source: "exchange_rate", priceDate: isoDay(j.time_last_update_unix), perTonne: j.rates.NGN, currency: "NGN" }];
   },
   yahoo_soy: async (get) => parseYahoo(await (await get(yahoo("ZS=F", "1y"))).json(), "soybeans", "yahoo_soy", "USX", BUSHELS_PER_TONNE / 100),
-  yahoo_lithium: async (get) => parseYahoo(await (await get(yahoo("LTH=F", "3mo"))).json(), "lithium", "yahoo_lithium", "USD", 1000),
+  yahoo_lithium: async (get) => {
+    // The combined feed is empty at times because this market trades thinly, so fall back to the nearest contract with a price.
+    let problem: unknown;
+    for (const symbol of ["LTH=F", ...lithiumContracts()]) {
+      try { return parseYahoo(await (await get(yahoo(symbol, "3mo"))).json(), "lithium", "yahoo_lithium", "USD", 1000); } catch (e) { problem ??= e; }
+    }
+    throw problem;
+  },
   worldbank_soy: async (get) => {
     const page = await (await get("https://www.worldbank.org/en/research/commodity-markets")).text();
     const link = /https:\/\/thedocs\.worldbank\.org\/[^"]*CMO-Historical-Data-Monthly\.xlsx/.exec(page)?.[0];
