@@ -20,7 +20,7 @@ export async function openLocal(dir?: string): Promise<DB> {
 export async function openHosted(url: string): Promise<DB> {
   const { default: postgres } = await import("postgres");
   const { drizzle } = await import("drizzle-orm/postgres-js");
-  return drizzle(postgres(url, { max: 5, prepare: false }), { schema }) as unknown as DB;
+  return drizzle(postgres(url, { max: 5, prepare: false, onnotice: () => {} }), { schema }) as unknown as DB;
 }
 
 const holder = globalThis as unknown as { prudentDb?: Promise<DB> };
