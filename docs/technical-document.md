@@ -1,6 +1,6 @@
 # Prudent Monitoring: technical document
 
-Live app: https://prudent-monitoring-faruq.vercel.app · Code: private GitHub repository, access on request
+Live app: https://prudent-monitoring-faruq.vercel.app · Code: https://github.com/BlessTheBoy/prudent-monitoring
 
 Prudent Monitoring lets Prudent record and check financed trade deals, and lets the investors and investees on each deal see only the verified result. All businesses, people and transactions are fictional.
 
@@ -14,7 +14,7 @@ Prudent Monitoring lets Prudent record and check financed trade deals, and lets 
 | Validation | Zod | One set of rules, checked in the browser and again on the server |
 | Forms | React Hook Form for short forms, TanStack Form for the three with changing rows | |
 | Interface | Tailwind CSS 4 and shadcn/ui | Accessible parts that live in the codebase |
-| Hosting | Vercel and Neon Postgres, both in Frankfurt | Little to operate |
+| Hosting | Vercel and Neon Postgres, both in Frankfurt | Little to operate, with a private daily job for prices and checks |
 
 Four layers, each depending only on the ones above it:
 
@@ -84,7 +84,7 @@ I reviewed each portal screen by screen and sent back changes, such as cutting t
 
 ## 6. Testing
 
-51 automated tests cover the brief's 8-step workflow, access rules, repayments and splits, alerts, prices, form rules and notifications. The main staff workflow was also run in Chrome at desktop and phone sizes. Run them with `npm test`.
+51 automated tests cover the brief's 8-step workflow, access rules, repayments and splits, alerts, prices, form rules and notifications. On the live site, I also ran the full workflow in Chrome, signed in as every demo user, and checked that nobody can open another person's deals or files. Run them with `npm test`.
 
 ## 7. Known limitations
 
